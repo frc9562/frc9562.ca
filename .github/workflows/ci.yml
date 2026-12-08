@@ -39,7 +39,13 @@ jobs:
           for route in about donate mentor contact; do
             curl --fail --silent --show-error "$site/$route" -o /dev/null
           done
-          curl --fail --silent --show-error "$site/_next/image?url=%2Fimages%2Fhome-page%2Fabout-first%2Fwhat.jpg&w=640&q=75" -o /dev/null
+          # Include custom widths advertised by the built page as well as a Next.js default.
+          for width in 512 640 1440 2400; do
+            content_type=$(curl --fail --silent --show-error -H 'Accept: image/webp' \
+              -o /dev/null -w '%{content_type}' \
+              "$site/_next/image?url=%2Fimages%2Fhome-page%2Fhero-img.jpg&w=$width&q=75")
+            test "$content_type" = image/webp
+          done
           status=$(curl --silent --show-error -o contact-response.json -w '%{http_code}' \
             -H 'Content-Type: application/json' -d '{}' "$site/api/contact")
           test "$status" = 400
