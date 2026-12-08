@@ -1,25 +1,29 @@
-import { Hero } from "@/components/hero";
-import { AboutFirst } from "@/components/about-first";
-import { Subteams } from "@/components/subteams";
-import { SchoolAbout } from "@/components/school-about";
-import { TeamSection } from "@/components/team-section";
-import { SponsorsSection } from "@/components/sponsors-section";
-import { Testimonials } from "@/components/testimonials";
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
+import { Awards } from "@/components/home/Awards";
+import { FirstIndex } from "@/components/home/FirstIndex";
+import { Hero } from "@/components/home/Hero";
+import { MomentCta } from "@/components/home/MomentCta";
+import { Quotes } from "@/components/home/Quotes";
+import { Robots } from "@/components/home/Robots";
+import { School } from "@/components/home/School";
+import { Sponsors } from "@/components/home/Sponsors";
+import { Subteams } from "@/components/home/Subteams";
+import { Leads } from "@/components/shared/Leads";
 
+// Same order as the original site (hero, About FIRST, sub-teams, school, team,
+// sponsors, testimonials), with robots and awards after the team.
 export default function Home() {
   return (
-    <main>
-      <Navbar />
+    <>
       <Hero />
-      <AboutFirst />
+      <FirstIndex />
       <Subteams />
-      <SchoolAbout />
-      <TeamSection />
-      <SponsorsSection />
-      <Testimonials />
-      <Footer />
-    </main>
+      <School />
+      <Leads />
+      <Robots />
+      <Awards />
+      <Sponsors />
+      <Quotes />
+      <MomentCta />
+    </>
   );
 }

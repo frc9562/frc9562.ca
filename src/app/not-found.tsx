@@ -1,44 +1,26 @@
-import Link from "next/link";
-import { Navbar } from "@/components/navbar";
-import { Footer } from "@/components/footer";
-import { Button } from "@/components/ui/button";
-import { Home } from "lucide-react";
+import { Cta } from "@/components/shared/Cta";
 
 export default function NotFound() {
   return (
-    <main className="royal-gradient min-h-screen">
-      <Navbar />
-      <div className="container mx-auto px-4 pt-32 pb-20 flex flex-col items-center justify-center text-center">
-        <h3 className="text-xl text-red-500 font-medium mb-4 animate-fade-in">
-          OOPS! PAGE NOT FOUND
-        </h3>
-
-        <div
-          className="relative animate-fade-in"
-          style={{ animationDelay: "0.1s" }}
-        >
-          <h1 className="text-[15rem] md:text-[20rem] font-black text-white opacity-10 leading-none select-none">
-            404
-          </h1>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="bg-black/40 backdrop-blur-md p-8 rounded-xl border border-red-900/20 w-full max-w-md">
-              <h2 className="text-2xl font-bold text-white mb-4">
-                We are sorry, but the page you requested was not found
-              </h2>
-              <p className="text-gray-300 mb-6">
-                The page you are looking for might have been removed, had its
-                name changed, or is temporarily unavailable.
-              </p>
-              <Link href="/">
-                <Button className="bg-red-600 hover:bg-red-700">
-                  <Home className="mr-2 h-4 w-4" /> Back to Homepage
-                </Button>
-              </Link>
-            </div>
-          </div>
+    <section className="relative flex min-h-svh items-center overflow-hidden bg-ink">
+      <span
+        aria-hidden
+        className="type-display pointer-events-none absolute -right-[3vw] -bottom-[8vw] text-[42vw] leading-none text-bone/[0.04] select-none"
+      >
+        404
+      </span>
+      <div className="relative mx-auto w-full max-w-[90rem] px-6 pt-32 md:px-12 lg:px-20">
+        <p className="kicker text-stone">Error 404 · Page not found</p>
+        <h1 className="type-display mt-10 text-display-xl">
+          Off the
+          <br />
+          <em className="text-red">field.</em>
+        </h1>
+        <p className="mt-8 max-w-md text-lg text-stone">This page doesn&apos;t exist.</p>
+        <div className="mt-12">
+          <Cta href="/">Back to the homepage</Cta>
         </div>
       </div>
-      <Footer />
-    </main>
+    </section>
   );
 }
