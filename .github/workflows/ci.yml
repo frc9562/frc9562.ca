@@ -35,7 +35,7 @@ jobs:
           docker run -d --name website-smoke -p 127.0.0.1:3001:3000 "$IMAGE:$REF_NAME"
           trap 'docker logs website-smoke; docker rm -f website-smoke' EXIT
           site=http://127.0.0.1:3001
-          curl --fail --silent --show-error --retry 20 --retry-delay 1 --retry-connrefused "$site/" -o /dev/null
+          curl --fail --silent --show-error --max-time 3 --retry 30 --retry-delay 1 --retry-max-time 40 --retry-all-errors "$site/" -o /dev/null
           for route in about donate mentor contact; do
             curl --fail --silent --show-error "$site/$route" -o /dev/null
           done
