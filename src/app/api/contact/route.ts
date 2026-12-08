@@ -3,8 +3,11 @@ import nodemailer from "nodemailer";
 
 // Environment variables for email configuration
 // These should be set in your .env.local file
-const EMAIL_USER = process.env.EMAIL_USER || "abhimanyu.malik.86@gmail.com";
-const EMAIL_PASS = process.env.EMAIL_PASS;
+// Env files passed with `docker run --env-file` keep quotes literally, and Gmail shows
+// App Passwords as "abcd efgh ijkl mnop", so strip quotes and whitespace before use.
+const clean = (value?: string) => value?.trim().replace(/^(['"])(.*)\1$/, "$2").trim();
+const EMAIL_USER = clean(process.env.EMAIL_USER) || "abhimanyu.malik.86@gmail.com";
+const EMAIL_PASS = clean(process.env.EMAIL_PASS)?.replace(/\s+/g, "");
 const EMAIL_HOST = process.env.EMAIL_HOST || "smtp.gmail.com";
 const EMAIL_PORT = parseInt(process.env.EMAIL_PORT || "587");
 const RECIPIENT_EMAIL = "BerardiA@hcdsb.org"; // Fixed recipient email

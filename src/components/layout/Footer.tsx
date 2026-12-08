@@ -25,6 +25,12 @@ const columns = [
 
 const socialIcons = { Instagram, YouTube: Youtube, GitHub: Github } as const;
 
+// Baked in at build time from the GitHub release tag (CI passes the tag as APP_VERSION).
+const rawVersion = process.env.NEXT_PUBLIC_APP_VERSION || "dev";
+const isRelease = /^v?\d+\.\d+/.test(rawVersion);
+const version = isRelease && !rawVersion.startsWith("v") ? `v${rawVersion}` : rawVersion;
+const releaseUrl = `https://github.com/frc9562/frc9562.ca/releases/tag/${rawVersion}`;
+
 export function Footer() {
   return (
     <footer className="overflow-hidden border-t border-line bg-ink text-bone">
@@ -98,6 +104,18 @@ export function Footer() {
           <div className="kicker flex flex-wrap gap-x-6 gap-y-2 text-stone">
             <span>FIRST® Robotics · Team 9562</span>
             <span>© {new Date().getFullYear()} BR Robotics</span>
+            {isRelease ? (
+              <a
+                href={releaseUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-line"
+              >
+                {version}
+              </a>
+            ) : (
+              <span>{version}</span>
+            )}
           </div>
         </div>
       </div>

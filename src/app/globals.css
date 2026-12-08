@@ -134,21 +134,6 @@
   }
 }
 
-/* Lenis smooth scroll */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-.lenis.lenis-stopped {
-  overflow: clip;
-}
-
 /* Two-tone underline used on text links */
 .link-line {
   position: relative;
@@ -198,3 +183,99 @@ html.lenis body {
   margin-bottom: -0.1em;
 }
 
+
+/* ------------------------------------------------------------------ */
+/* Donation tiers: each card carries its metal/gem as --tier-* vars.   */
+/* ------------------------------------------------------------------ */
+.tier {
+  --tier-hi: #ededed;
+  --tier-mid: #a1a1a6;
+  --tier-lo: #6e6e73;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: color-mix(in oklab, var(--tier-mid) 35%, var(--color-line));
+  background: var(--color-ink-2);
+  transition: border-color 0.4s var(--ease-quint), transform 0.5s var(--ease-expo);
+}
+.tier-ruby::after {
+  /* thin metallic edge along the top */
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--tier-hi), var(--tier-mid), transparent);
+  opacity: 0.8;
+}
+.tier:hover {
+  border-color: color-mix(in oklab, var(--tier-mid) 65%, transparent);
+  transform: translateY(-3px);
+}
+.tier-label {
+  color: var(--tier-mid);
+}
+.tier-amount {
+  background: linear-gradient(160deg, var(--tier-hi) 10%, var(--tier-mid) 55%, var(--tier-lo) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.tier-ruby { --tier-hi: #ff8fa6; --tier-mid: #e0115f; --tier-lo: #8c0a2e; }
+.tier-diamond { --tier-hi: #f2fdff; --tier-mid: #9fe3f5; --tier-lo: #5aa9c4; }
+.tier-gold { --tier-hi: #fff1b8; --tier-mid: #e0b44a; --tier-lo: #9c6f1c; }
+.tier-silver { --tier-hi: #ffffff; --tier-mid: #b9bcc4; --tier-lo: #73777f; }
+.tier-bronze { --tier-hi: #f6c39a; --tier-mid: #c27a45; --tier-lo: #7d4520; }
+
+/* Ruby: corner glow, top edge and a light sweep */
+.tier-ruby {
+  background:
+    radial-gradient(90% 70% at 85% 10%, rgb(224 17 95 / 0.28), transparent 60%),
+    radial-gradient(70% 60% at 0% 100%, rgb(140 10 46 / 0.35), transparent 70%),
+    var(--color-ink-2);
+  box-shadow: 0 0 0 1px rgb(224 17 95 / 0.15), 0 30px 80px -40px rgb(224 17 95 / 0.55);
+}
+.tier-shine {
+  position: absolute;
+  inset: -20% auto -20% 0;
+  width: 45%;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgb(255 180 200 / 0.05) 35%,
+    rgb(255 220 230 / 0.22) 50%,
+    rgb(255 180 200 / 0.05) 65%,
+    transparent 100%
+  );
+  transform: translateX(-120%) skewX(-18deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tier-shine {
+    animation: tier-shine 4.5s var(--ease-quint) infinite;
+  }
+  .tier-ruby:hover .tier-shine {
+    animation-duration: 1.6s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tier-shine {
+    animation: none !important;
+  }
+  .tier:hover {
+    transform: none;
+  }
+}
+
+@keyframes tier-shine {
+  0%,
+  35% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  75%,
+  100% {
+    transform: translateX(320%) skewX(-18deg);
+  }
+}

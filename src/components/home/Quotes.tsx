@@ -3,10 +3,11 @@
 import { ArrowLeft, ArrowRight, Quote } from "lucide-react";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
+import Image from "next/image";
 import { useState } from "react";
 import { MaskLines } from "@/components/motion/MaskLines";
 import { Kicker } from "@/components/shared/Cta";
-import { testimonials } from "@/content/site";
+import { leads, testimonials } from "@/content/site";
 import { ease } from "@/lib/motion";
 
 const initials = (name: string) =>
@@ -16,11 +17,15 @@ const initials = (name: string) =>
     .slice(0, 2)
     .join("");
 
+/** Photo of the lead whose name matches the quote's author, if there is one. */
+const leadPhoto = (name: string) => leads.find((l) => l.name === name)?.image;
+
 /** Heading on the left, one quote on the right, arrows to move through them. */
 export function Quotes() {
   const [i, setI] = useState(0);
   const [dir, setDir] = useState(1);
   const q = testimonials[i];
+  const photo = leadPhoto(q.author);
   const go = (step: number) => {
     setDir(step);
     setI((v) => (v + step + testimonials.length) % testimonials.length);
@@ -59,12 +64,18 @@ export function Quotes() {
                   {q.quote}
                 </blockquote>
                 <figcaption className="mt-8 flex items-center gap-4">
-                  <span
-                    aria-hidden
-                    className="grid size-12 place-items-center rounded-full border border-line bg-ink-2 text-sm font-semibold"
-                  >
-                    {initials(q.author)}
-                  </span>
+                  {photo ? (
+                    <span className="relative size-12 shrink-0 overflow-hidden rounded-full border border-line bg-ink-2">
+                      <Image src={photo} alt="" fill sizes="48px" className="object-cover" />
+                    </span>
+                  ) : (
+                    <span
+                      aria-hidden
+                      className="grid size-12 shrink-0 place-items-center rounded-full border border-line bg-ink-2 text-sm font-semibold"
+                    >
+                      {initials(q.author)}
+                    </span>
+                  )}
                   <span>
                     <span className="block font-semibold">{q.author}</span>
                     <span className="block text-sm text-stone">{q.role} sub-team</span>

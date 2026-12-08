@@ -6,8 +6,8 @@ import * as m from "motion/react-m";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { setScrollLocked } from "@/components/motion/SmoothScroll";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { lockPageScroll } from "@/components/shared/scrollLock";
 import { contact, navLinks } from "@/content/site";
 import { ease } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -28,14 +28,36 @@ export function Masthead() {
   useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
-    setScrollLocked(open);
     if (!open) return;
+    const unlockScroll = lockPageScroll();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      unlockScroll();
+    };
   }, [open]);
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
+  // One persistent underline, positioned by the active link's offset inside the nav list.
+  // Offsets are relative to the (fixed) header, so a scroll reset on navigation can't
+  // make the line fly in from wherever the page used to be.
+  const listRef = useRef<HTMLUListElement>(null);
+  const [bar, setBar] = useState<{ x: number; w: number; ready: boolean } | null>(null);
+
+  useLayoutEffect(() => {
+    const measure = () => {
+      const active = listRef.current?.querySelector<HTMLElement>("[data-active='true']");
+      setBar((prev) =>
+        active ? { x: active.offsetLeft, w: active.offsetWidth, ready: prev !== null } : null,
+      );
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    document.fonts?.ready.then(measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [pathname]);
 
   return (
     <>
@@ -63,9 +85,9 @@ export function Masthead() {
           </Link>
 
           <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-10">
+            <ul ref={listRef} className="relative flex items-center gap-10">
               {navLinks.map((l) => (
-                <li key={l.href} className="relative">
+                <li key={l.href} data-active={isActive(l.href)}>
                   <Link
                     href={l.href}
                     className={cn(
@@ -75,15 +97,21 @@ export function Masthead() {
                   >
                     {l.label}
                   </Link>
-                  {isActive(l.href) && (
-                    <m.span
-                      layoutId="nav-active"
-                      className="absolute inset-x-0 -bottom-2 h-px bg-red"
-                      transition={{ duration: 0.6, ease: ease.outExpo }}
-                    />
-                  )}
                 </li>
               ))}
+              <m.span
+                aria-hidden
+                className="pointer-events-none absolute left-0 -bottom-2 h-px w-px origin-left bg-red"
+                initial={false}
+                animate={
+                  bar ? { x: bar.x, scaleX: bar.w, opacity: 1 } : { opacity: 0 }
+                }
+                transition={
+                  bar?.ready
+                    ? { duration: 0.6, ease: ease.outExpo, opacity: { duration: 0.3 } }
+                    : { duration: 0 }
+                }
+              />
             </ul>
           </nav>
 

@@ -43,7 +43,7 @@ Six subteams share the work across a season.
 
 ## Local development
 
-The site uses **Next.js 15** with the App Router, **React 19**, **TypeScript**, and **Tailwind CSS 4**. GSAP and ScrollTrigger power scroll-based animation, with Motion for transitions and Lenis for smooth scrolling. The contact and mentor forms use React Hook Form and Zod. Nodemailer handles email delivery on the server.
+The site uses **Next.js 15** with the App Router, **React 19**, **TypeScript**, and **Tailwind CSS 4**. GSAP and ScrollTrigger power scroll-based animation, with Motion for transitions. The contact and mentor forms use React Hook Form and Zod. Nodemailer handles email delivery on the server.
 
 Use Node.js 22 and Yarn 4.12.0. The project declares its Yarn version in [`package.json`](package.json) and locks dependencies in [`yarn.lock`](yarn.lock). The following commands assume Yarn is available on your PATH. The site fetches its typefaces from Google Fonts during compilation.
 

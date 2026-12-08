@@ -42,7 +42,7 @@ export default function DonatePage() {
         }
       />
 
-      <section id="donation-tiers" className="bg-ink">
+      <section id="donation-tiers" className="scroll-mt-18 bg-ink md:scroll-mt-20">
         <div className="mx-auto max-w-[90rem] px-6 py-24 md:px-12 md:py-32 lg:px-20">
           <Kicker>Donation tiers</Kicker>
           <MaskLines className="type-display mt-8 text-display-lg">
@@ -52,17 +52,25 @@ export default function DonatePage() {
           </MaskLines>
 
           <Reveal className="mt-16 grid gap-3 md:grid-cols-5">
-            <div data-reveal className="rounded-2xl border border-red/40 bg-ink-2 p-8 md:col-span-2 md:p-10">
-              <p className="kicker text-red">Top tier</p>
+            <div data-reveal className="tier tier-ruby rounded-2xl border p-8 md:col-span-2 md:p-10">
+              <span aria-hidden className="tier-shine" />
+              <p className="kicker tier-label">Top tier</p>
               <p className="type-display mt-16 text-display-sm">{featured.name}</p>
-              <p className="type-display mt-2 text-[clamp(3rem,6vw,5rem)] leading-none">{featured.amount}</p>
+              <p className="tier-amount type-display mt-2 text-[clamp(3rem,6vw,5rem)] leading-none">
+                {featured.amount}
+              </p>
               <p className="mt-6 text-stone">For partners who make a whole season possible.</p>
             </div>
             <ul data-reveal className="grid grid-cols-2 gap-3 md:col-span-3">
               {rest.map((t) => (
-                <li key={t.name} className="flex flex-col justify-between rounded-2xl border border-line bg-ink-2 p-6">
-                  <span className="kicker text-stone">{t.name}</span>
-                  <span className="type-display mt-10 text-4xl">{t.amount}</span>
+                <li
+                  key={t.name}
+                  className={`tier tier-${t.name.toLowerCase()} flex flex-col justify-between rounded-2xl border p-6`}
+                >
+                  <span className="kicker tier-label">
+                    {t.name}
+                  </span>
+                  <span className="tier-amount type-display mt-10 text-4xl">{t.amount}</span>
                 </li>
               ))}
             </ul>

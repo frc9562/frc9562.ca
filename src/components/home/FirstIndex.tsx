@@ -43,7 +43,7 @@ export function FirstIndex() {
                 aria-controls="first-panel"
                 onClick={() => setActive(i)}
                 className={cn(
-                  "relative rounded-full px-1 py-2.5 text-[13px] font-medium whitespace-nowrap transition-colors duration-300 sm:px-5 sm:text-sm",
+                  "relative cursor-pointer rounded-full px-1 py-2.5 text-[13px] font-medium whitespace-nowrap transition-colors duration-300 sm:px-5 sm:text-sm",
                   on ? "text-white" : "text-stone hover:text-bone",
                 )}
               >

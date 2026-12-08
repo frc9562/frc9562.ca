@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { setScrollLocked } from "@/components/motion/SmoothScroll";
+import { lockPageScroll } from "./scrollLock";
 
 /** Scroll lock, Esc to close, and focus in/out for full-screen panels. */
 export function useOverlay(open: boolean, onClose: () => void) {
@@ -10,14 +10,14 @@ export function useOverlay(open: boolean, onClose: () => void) {
   useEffect(() => {
     if (!open) return;
     const previous = document.activeElement as HTMLElement | null;
-    setScrollLocked(true);
+    const unlockScroll = lockPageScroll();
     const t = window.setTimeout(() => closeRef.current?.focus({ preventScroll: true }), 50);
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", onKey);
     return () => {
       window.clearTimeout(t);
       window.removeEventListener("keydown", onKey);
-      setScrollLocked(false);
+      unlockScroll();
       previous?.focus({ preventScroll: true });
     };
   }, [open, onClose]);

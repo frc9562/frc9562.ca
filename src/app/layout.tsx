@@ -4,7 +4,6 @@ import { Inter, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Masthead } from "@/components/layout/Masthead";
 import { MotionProvider } from "@/components/motion/MotionProvider";
-import { SmoothScroll } from "@/components/motion/SmoothScroll";
 
 const interTight = Inter_Tight({
   subsets: ["latin"],
@@ -64,7 +63,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           >
             Skip to content
           </a>
-          <SmoothScroll />
           <Masthead />
           {children}
           <Footer />
